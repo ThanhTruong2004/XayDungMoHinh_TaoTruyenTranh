@@ -5,8 +5,11 @@ services:
       # Mặc định chỉ mở cho máy đang chạy (an toàn vì app chưa có đăng nhập).
       # Muốn thiết bị khác trong LAN truy cập, đổi thành "8000:8000" và tự cân nhắc rủi ro.
       - "127.0.0.1:8000:8000"
-    env_file:
-      - .env
+    # Key KHÔNG bao giờ nằm trong repo. Compose tự đọc biến từ file .env (nếu có)
+    # hoặc từ biến môi trường của máy đang chạy rồi truyền vào container.
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      POLLINATIONS_API_KEY: ${POLLINATIONS_API_KEY:-}
     restart: unless-stopped
     security_opt:
       - no-new-privileges:true
