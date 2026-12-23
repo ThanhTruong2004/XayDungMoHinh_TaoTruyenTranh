@@ -1,0 +1,18 @@
+# Bí mật & cấu hình cá nhân — KHÔNG bao giờ commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Hệ điều hành / log
+*.log
+.DS_Store
+Thumbs.db
